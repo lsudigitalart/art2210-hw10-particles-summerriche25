@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Star Particles</title>
+    <style>
+        body {
+            margin: 0;
+            background: black; /* Space background */
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+    // Get the canvas and its drawing context
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Make the canvas fill the window
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // A list to store our stars
+    const stars = [];
+
+    // Number of stars
+    const STAR_COUNT = 100;
+
+    // Create the stars
+    for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,   // random x position
+            y: Math.random() * canvas.height,  // random y position
+            size: Math.random() * 2 + 1,       // star size
+            xSpeed: (Math.random() - 0.5) * 0.5, // small left/right movement
+            ySpeed: (Math.random() - 0.5) * 0.5  // small up/down movement
+        });
+    }
+
+    function updateStars() {
+        for (let star of stars) {
+            // Move the star
+            star.x += star.xSpeed;
+            star.y += star.ySpeed;
+
+            // If it goes off screen, wrap it around
+            if (star.x > canvas.width) star.x = 0;
+            if (star.x < 0) star.x = canvas.width;
+            if (star.y > canvas.height) star.y = 0;
+            if (star.y < 0) star.y = canvas.height;
+        }
+    }
+
+    function drawStars() {
+        // Clear the screen
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let star of stars) {
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+
+            // Make the stars glow
+            ctx.fillStyle = "white";
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = "white";
+
+            ctx.fill();
+        }
+    }
+
+    function loop() {
+        updateStars();
+        drawStars();
+        requestAnimationFrame(loop); // keep the animation going
+    }
+
+    loop(); // start!
+</script>
+
+</body>
+</html>
